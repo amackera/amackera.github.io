@@ -1,7 +1,7 @@
 +++
 title = 'Software, Glorious Software'
 date = 2026-12-03T09:00:00-08:00
-draft = true
+draft = false
 description = "AI made writing software nearly free. It did nothing about the other bottlenecks, so now I ship more bad ideas faster, and that's glorious."
 genre = 'essay'
 +++
