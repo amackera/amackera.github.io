@@ -4,7 +4,7 @@
 [[project]]
 name = "rude"
 url = "https://github.com/amackera/rude"
-blurb = "A rudimentary coding agent. A small core, and everything else is an extension."
+blurb = "A rudimentary coding agent. Small core, everything else is an extension."
 
 [[project]]
 name = "Norns"
