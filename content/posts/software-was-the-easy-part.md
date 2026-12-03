@@ -39,7 +39,7 @@ every day.
 ## The easy part
 
 Since the AI coding boom I've shipped a ton of stuff. About 10x more
-than the year before, which was also AI-assisted. [Norns](https://nornscode.com/), [Mimir](https://nornscode.com/mimir/), rude,
+than the year before, which was also AI-assisted. [Norns](https://nornscode.com/), [Mimir](https://nornscode.com/mimir/), [rude](https://github.com/amackera/rude),
 a slow mail app for my friends, and a pile of smaller things. I
 haven't measured it, but it feels like I'm about 100x more productive
 than I was before AI, except in my very core competencies, where I
