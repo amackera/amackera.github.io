@@ -1,5 +1,5 @@
 +++
-title = 'Coding Was Always the Easy Part'
+title = 'Software Was Always the Easy Part'
 date = 2026-12-03T09:00:00-08:00
 draft = true
 description = "AI made writing software nearly free. It did nothing about the other bottlenecks, so now I ship more bad ideas faster, and that's glorious."
@@ -19,7 +19,7 @@ desktop CPU. That's close to the worst case, but even the ordinary
 gap is 10x to 1000x. We put up with it because software is fast to make and fast to change, and
 changing it doesn't mean replacing every physical thing you've
 already deployed. You write an app in a few months and a million
-people have it the same day, without a single truck. That ease is
+people have it the same day, without moving a single atom. That ease is
 why technology flourished the way it did.
 
 Somewhere along the way we lost the thread and started thinking
