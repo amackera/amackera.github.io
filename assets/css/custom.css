@@ -77,7 +77,6 @@ article p,
 
 /* Prose stays at a reading width; the frame can be wider than the text. */
 .single-content,
-.single-summary,
 .home-intro,
 .audience,
 .toc,
@@ -288,13 +287,6 @@ footer a {
 
 .single-title {
   font-size: 2.6em;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-}
-
-.single-summary {
-  font-size: 1.15em;
-  line-height: 1.45;
   margin-top: 0;
   margin-bottom: 0.75rem;
 }

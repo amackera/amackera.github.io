@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- /* Overrides the theme's single.html. Adds a kind label above the title,
-       the description as a standfirst, written/updated dates, an optional
+       written/updated dates, an optional
        "Assumed audience" box (`audience` front matter), and a "Mentioned in"
        list. Ends with layouts/partials/post-footer.html. */ -}}
 <div {{ if .Param "autonumber" }} class="autonumber" {{ end }}>
@@ -8,9 +8,6 @@
     <header class="single-intro-container">
       {{- with partial "kind-label.html" . }}<p class="single-kind">{{ . }}</p>{{ end }}
       <h1 class="single-title">{{ .Title }}</h1>
-      {{- with .Description }}
-      <p class="single-summary">{{ . | markdownify }}</p>
-      {{- end }}
       {{- if .Params.showUpdated }}
       <p class="single-date">Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></p>
       {{- else }}{{ with .Date }}
