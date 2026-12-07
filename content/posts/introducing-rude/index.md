@@ -14,7 +14,7 @@ example, is an extension, so swapping in another model provider means
 replacing one file.
 
 <video autoplay loop muted playsinline controls width="100%" aria-label="rude explaining what it is, then writing itself an extension that swaps its loading animation for a bouncing coffee cup">
-  <source src="demo.mp4" type="video/mp4">
+  <source src="rude-demo.mp4" type="video/mp4">
 </video>
 
 ## Everything is an extension
