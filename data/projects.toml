@@ -5,6 +5,7 @@
 name = "rude"
 url = "https://github.com/amackera/rude"
 blurb = "A rudimentary coding agent. Small core, everything else is an extension."
+post = "/posts/introducing-rude/"
 
 [[project]]
 name = "Norns"
