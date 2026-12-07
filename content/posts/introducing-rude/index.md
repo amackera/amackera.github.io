@@ -7,10 +7,11 @@ genre = 'project'
 +++
 
 [rude](https://github.com/amackera/rude) is a rudimentary coding
-agent. The core is 272 lines of TypeScript. It has two tools, `bash`
-and `edit`, and everything else is an extension, including the parts
-you'd expect to be built in. I wrote it to play with and to learn
-from, not to replace the agent you use at work.
+agent. The core is 272 lines of TypeScript, and it only has two
+tools: `bash` and `edit`. Everything else is an extension, even some
+of the parts you'd expect to be built in. Talking to Claude, for
+example, is an extension, so swapping in another model provider means
+replacing one file.
 
 ![rude explaining what it is, then writing itself an extension that swaps its loading animation for a bouncing coffee cup](demo.gif)
 
