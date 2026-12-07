@@ -1,0 +1,68 @@
++++
+title = 'A Coding Agent in 272 Lines'
+date = 2026-12-07T09:00:00-05:00
+draft = false
+description = 'rude is a rudimentary coding agent: a small core of named functions, two tools, and everything else is an extension it can rewrite itself.'
+genre = 'project'
++++
+
+[rude](https://github.com/amackera/rude) is a rudimentary coding
+agent. The core is 272 lines of TypeScript. It has two tools, `bash`
+and `edit`, and everything else is an extension, including the parts
+you'd expect to be built in. I wrote it to play with and to learn
+from, not to replace the agent you use at work.
+
+![rude explaining what it is, then writing itself an extension that swaps its loading animation for a bouncing coffee cup](demo.gif)
+
+## Everything is an extension
+
+The whole program is a table of named functions. Building the
+context, sending the request, streaming the reply into the terminal,
+running a tool: each is an entry in the table, and the agent loop
+calls them by name. An extension can replace any of them with `def`,
+or wrap one with `advise` to run code before or after it. That's
+the entire extension API. If you've used Emacs, it'll feel familiar.
+
+Extensions are TypeScript files in `~/.rude/init.ts` or a project's
+`.rude/` folder. They reload before every model request, so a change
+takes effect on the next turn without a restart. Switching to a
+cheaper model, for example:
+
+```ts
+export default (rude) => {
+  rude.def("anthropic/options", () => ({
+    model: "claude-sonnet-5-5",
+    max_tokens: 64000,
+    effort: "medium",
+  }));
+};
+```
+
+## It extends itself
+
+Because rude knows its own API, you can ask it to change itself.
+I asked it to change how it streams responses into the terminal: I
+wanted them to pour down like the wall of characters from The Matrix.
+From that one simple prompt, it wrote a few extensions that make it
+work by wrapping two functions, `stream-delta` and `send-request`.
+
+<video autoplay loop muted playsinline controls width="100%">
+  <source src="matrix.mp4" type="video/mp4">
+</video>
+
+## Caveats
+
+It runs whatever shell commands the model chooses, without asking
+first, so use it somewhere you're happy to have changed. It also runs
+a repo's `.rude/*.ts` extensions at startup, so only run it in
+repositories you trust. It needs Bun and an Anthropic API key, and
+it's only been tested on macOS.
+
+```bash
+bun add -g @amackera/rude
+export ANTHROPIC_API_KEY=...
+rude
+```
+
+It's small enough to read in one sitting, and that's the point.
+Fork it and make it yours.
