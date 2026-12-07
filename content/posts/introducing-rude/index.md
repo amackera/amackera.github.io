@@ -54,11 +54,11 @@ work by wrapping two functions, `stream-delta` and `send-request`.
 
 ## Caveats
 
-It runs whatever shell commands the model chooses, without asking
-first, so use it somewhere you're happy to have changed. It also runs
-a repo's `.rude/*.ts` extensions at startup, so only run it in
-repositories you trust. It needs Bun and an Anthropic API key, and
-it's only been tested on macOS.
+It runs whatever shell commands the model decides, with no approvals
+or gates. Don't use this outside of your sandbox or you might get
+hurt. It also runs a repo's `.rude/*.ts` extensions at startup, so
+only run it on trusted repos. It needs Bun (and an LLM key of your
+choosing).
 
 ```bash
 bun add -g @amackera/rude
