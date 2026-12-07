@@ -17,12 +17,13 @@ replacing one file.
 
 ## Everything is an extension
 
-The whole program is a table of named functions. Building the
-context, sending the request, streaming the reply into the terminal,
-running a tool: each is an entry in the table, and the agent loop
-calls them by name. An extension can replace any of them with `def`,
-or wrap one with `advise` to run code before or after it. That's
-the entire extension API. If you've used Emacs, it'll feel familiar.
+The whole program is a table of named functions. Building up context,
+sending an LLM request, streaming the reply into the terminal, and
+tool calls are each entries (functions) in the table. The agent loop
+calls them by name. Extensions can __replace__ functions with `def`,
+or __wrap__ them with `advise` (to run code before or after the
+original function). That's the whole API. If you've extended Emacs
+before, this will feel familiar.
 
 Extensions are TypeScript files in `~/.rude/init.ts` or a project's
 `.rude/` folder. They reload before every model request, so a change
