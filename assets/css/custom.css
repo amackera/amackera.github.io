@@ -478,3 +478,17 @@ figcaption {
 .lost .card-list {
   margin: 1.5rem 0 2.5rem;
 }
+
+/* ---------- Ask Fulla (norns-chat) ---------- */
+
+.home-chat norns-chat {
+  --nc-font: inherit;
+  --nc-fg: var(--content-primary);
+  --nc-muted: var(--content-secondary);
+  --nc-accent: var(--accent);
+  --nc-border: var(--rule);
+  --nc-bg: transparent;
+  --nc-radius: 4px;
+  --nc-max-height: 24rem;
+  margin-top: 1rem;
+}
