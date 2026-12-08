@@ -31,7 +31,7 @@ homeDescription = "Essays, projects, and the Norns series."
 # The chat with Fulla on the homepage (github.com/nornscode/norns-chat).
 # Empty gateway: no chat.
 [params.chat]
-gateway = ""
+gateway = "https://norns-chat.fly.dev"
 site = "anson"
 turnstile = ""
 blurb = "My assistant, running on [Norns](https://nornscode.com). Ask about my work, leave me a note, or find a time to talk. Close the tab whenever; the conversation keeps."
