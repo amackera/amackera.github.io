@@ -481,14 +481,15 @@ figcaption {
 
 /* ---------- Ask Fulla (norns-chat) ---------- */
 
-.home-chat norns-chat {
-  --nc-font: inherit;
+.site-chat {
+  --nc-font-size: 0.95rem;
   --nc-fg: var(--content-primary);
   --nc-muted: var(--content-secondary);
   --nc-accent: var(--accent);
   --nc-border: var(--rule);
-  --nc-bg: transparent;
-  --nc-radius: 4px;
-  --nc-max-height: 24rem;
-  margin-top: 1rem;
+  --nc-panel-bg: var(--background);
+  --nc-agent-bg: var(--code-background);
+  --nc-user-bg: var(--accent);
+  --nc-user-fg: var(--background);
+  --nc-radius: 12px;
 }
