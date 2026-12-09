@@ -1,9 +1,8 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
-{{- $essays := (where $posts "Params.genre" "essay").ByDate.Reverse -}}
-{{- /* Anything that isn't an essay or a project is listed as a note, so a
-       post without a genre still reaches the homepage. */ -}}
-{{- $notes := (where (where $posts "Params.genre" "!=" "essay") "Params.genre" "!=" "project").ByDate.Reverse -}}
+{{- /* Project posts are left to the Building section; everything else,
+       genre or not, is one plain list. */ -}}
+{{- $listed := (where $posts "Params.genre" "!=" "project").ByDate.Reverse -}}
 <div class="home">
   <div class="home-intro">
     {{ .Content }}
@@ -21,14 +20,9 @@
   <section class="home-section">
     <h2>Posts</h2>
     <p class="section-blurb">Stay awhile and listen...</p>
-    <div class="card-grid">
-      {{- range first 4 $essays }}
-      {{ partial "post-card.html" . }}
-      {{- end }}
-    </div>
-    {{- with $notes }}
+    {{- with $listed }}
     <ul class="note-list">
-      {{- range first 8 . }}
+      {{- range first 12 . }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="card-date">{{ .Date.Format "Jan 2006" }}</span></li>
       {{- end }}
     </ul>
