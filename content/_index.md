@@ -9,7 +9,7 @@ I create software systems that operate reliably under unreliable
 conditions.
 
 Over the last 15+ years, I've built those systems myself and led
-teams of engineers to deploy them at scale. I co-founded
+teams of engineers to build and deploy them at scale. I co-founded
 [LegalMate](https://legalmate.co) and was its CTO for four years, ran
 engineering at [Ada](https://ada.cx)
 ([merged with Dialpad](https://www.ada.cx/full-stack-with-dialpad/))
