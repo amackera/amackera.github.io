@@ -481,7 +481,7 @@ figcaption {
 
 /* ---------- Ask Fulla (norns-chat) ---------- */
 
-.home-chat norns-chat {
+.site-chat {
   --nc-font-size: 0.95rem;
   --nc-fg: var(--content-primary);
   --nc-muted: var(--content-secondary);
@@ -492,6 +492,4 @@ figcaption {
   --nc-user-bg: var(--accent);
   --nc-user-fg: var(--background);
   --nc-radius: 12px;
-  --nc-height: min(30rem, 70vh);
-  margin-top: 1rem;
 }

@@ -34,7 +34,6 @@ homeDescription = "Essays, projects, and the Norns series."
 gateway = "https://norns-chat.fly.dev"
 site = "anson"
 turnstile = "0x4AAAAAAGmxocVuY9SxxyCa"
-blurb = "My assistant, running on [Norns](https://nornscode.com). Ask about my work, leave me a note, or find a time to talk. Close the tab whenever; the conversation keeps."
 greeting = "Hi, I'm Fulla. I can tell you about Anson's work, pass him a note, or find a time for you two to talk."
 placeholder = "Ask me something"
 
