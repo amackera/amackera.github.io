@@ -16,9 +16,9 @@ engineering at [Ada](https://ada.cx)
 and [Mangrove Systems](https://mangrovesystems.com), and helped build
 [Hyper](https://callhyper.com) (acquired by Motorola Solutions in 2026).
 Now I'm at [CoPlane](https://coplane.com), building agents that
-automate the enterprise back office. 911 call handling, legal
-automation, carbon accounting, finance operations: all software that
-isn't allowed to fail.
+automate the enterprise back office. All software that
+isn't allowed to fail: legal automation, carbon accounting, public
+safety, financial operations.
 
 I studied Computer Engineering at the University of
 Waterloo, spent ten years in Toronto, and now live on Bowen Island,
