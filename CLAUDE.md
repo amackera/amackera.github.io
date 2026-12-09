@@ -46,9 +46,10 @@ want more control than the auto-generated headline + subtitle layout.
 
 Beyond `title`, `date`, `description`, every post carries a `genre`: `essay`,
 `note`, or `project` (`archetypes/posts.md` starts new posts as `note`). Only
-the homepage uses it: essays get cards, everything else gets a title list
-below them, except project posts, which are left to the Building section
-from `data/projects.toml`. It isn't shown anywhere. A post with no genre is
+the homepage uses it: every post goes in one plain title list, except
+project posts, which are left to the Building section from
+`data/projects.toml`. Essay and note are kept apart in case the homepage
+treats them differently again. It isn't shown anywhere. A post with no genre is
 treated as a note. Don't call
 this key `kind` or `type`: both are reserved by Hugo and 0.128 (the CI
 version) refuses `kind`.

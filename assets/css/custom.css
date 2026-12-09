@@ -176,18 +176,6 @@ footer a {
 
 /* ---------- Cards ---------- */
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 2.5rem;
-}
-
-/* A hairline on top of each card so the grid reads as a grid. */
-.card-grid .card {
-  border-top: 1px solid var(--rule);
-  padding-top: 1rem;
-}
-
 .card-list {
   display: flex;
   flex-direction: column;
@@ -239,9 +227,8 @@ footer a {
 
 /* Note list and project list */
 
-/* The list of shorter posts sits under the essay cards on the homepage. */
-.card-grid + .note-list {
-  margin-top: 3rem;
+/* The homepage post list opens with a hairline under the section blurb. */
+.home-section .note-list {
   border-top: 1px solid var(--rule);
 }
 
@@ -359,10 +346,6 @@ footer a {
 @media (max-width: 768px) {
   body {
     padding-top: env(safe-area-inset-top, 0);
-  }
-
-  .card-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .single-title {
