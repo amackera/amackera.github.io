@@ -8,15 +8,6 @@
     {{ .Content }}
   </div>
 
-  {{- /* The chat with Fulla (github.com/nornscode/norns-chat): a bubble in
-         the corner, on once params.chat.gateway is set. */ -}}
-  {{- with site.Params.chat }}{{ if .gateway }}
-  <norns-chat class="site-chat" launcher gateway="{{ .gateway }}" site="{{ .site }}" name="Fulla"
-    {{- with .turnstile }} turnstile-sitekey="{{ . }}"{{ end }}
-    greeting="{{ .greeting }}" placeholder="{{ .placeholder }}"></norns-chat>
-  <script type="module" src="{{ .gateway }}/norns-chat.js"></script>
-  {{- end }}{{ end }}
-
   <section class="home-section">
     <h2>Posts</h2>
     <p class="section-blurb">Stay awhile and listen...</p>
