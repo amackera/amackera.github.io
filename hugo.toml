@@ -28,7 +28,7 @@ enabled = false
 homeTitle = "Reliable systems under unreliable conditions"
 homeDescription = "Essays, projects, and the Norns series."
 
-# The chat with Fulla on the homepage (github.com/nornscode/norns-chat).
+# The chat with Fulla on every page (github.com/nornscode/norns-chat).
 # Empty gateway: no chat.
 [params.chat]
 gateway = "https://norns-chat.fly.dev"
