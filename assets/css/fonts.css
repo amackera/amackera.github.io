@@ -1,37 +1,24 @@
-/* Overrides themes/typo/assets/css/fonts.css. Same faces, but font-display is
-   `optional` instead of `swap`: if a font isn't ready within the browser's short
-   block period it uses the fallback for that page view and never swaps, so text
-   doesn't reflow after it has painted. The common faces are preloaded in
-   layouts/partials/hooks/head_start.html so they're almost always ready. */
+/* Overrides themes/typo/assets/css/fonts.css. Newsreader (Production Type,
+   OFL) as one variable file per style, with weight and optical-size axes, so
+   the big headline and the body text each get their own cut. font-display is
+   `optional`: if a font isn't ready within the browser's short block period
+   the page keeps the fallback and never reflows. The upright file is preloaded
+   in layouts/partials/hooks/head_start.html. */
 
 @font-face {
-    font-family: 'Literata';
-    src: url('/fonts/Literata/Literata-Light.woff2') format('woff2');
-    font-weight: normal;
+    font-family: 'Newsreader';
+    src: url('/fonts/Newsreader/Newsreader.woff2') format('woff2-variations'),
+         url('/fonts/Newsreader/Newsreader.woff2') format('woff2');
+    font-weight: 200 800;
     font-style: normal;
     font-display: optional;
 }
 
 @font-face {
-    font-family: 'Literata';
-    src: url('/fonts/Literata/Literata-LightItalic.woff2') format('woff2');
-    font-weight: normal;
-    font-style: italic;
-    font-display: optional;
-}
-
-@font-face {
-    font-family: 'Literata';
-    src: url('/fonts/Literata/Literata-SemiBold.woff2') format('woff2');
-    font-weight: bold;
-    font-style: normal;
-    font-display: optional;
-}
-
-@font-face {
-    font-family: 'Literata';
-    src: url('/fonts/Literata/Literata-SemiBoldItalic.woff2') format('woff2');
-    font-weight: bold;
+    font-family: 'Newsreader';
+    src: url('/fonts/Newsreader/Newsreader-Italic.woff2') format('woff2-variations'),
+         url('/fonts/Newsreader/Newsreader-Italic.woff2') format('woff2');
+    font-weight: 200 800;
     font-style: italic;
     font-display: optional;
 }

@@ -33,6 +33,7 @@
   {{- end }}
 
   <div class="home-outro">
+    <p class="home-label">Contact</p>
     {{- $mail := "" }}{{ range site.Params.social }}{{ if eq .name "Email" }}{{ $mail = .url }}{{ end }}{{ end }}
     <p>The best way to reach me is by <a href="{{ $mail }}">email</a>.</p>
     {{ with site.Params.social }}
