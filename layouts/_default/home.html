@@ -11,12 +11,18 @@
   <section class="home-section">
     <h2>Posts</h2>
     <p class="section-blurb">Stay awhile and listen...</p>
-    {{- with $listed }}
-    <ul class="note-list">
-      {{- range first 12 . }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="card-date">{{ .Date.Format "Jan 2006" }}</span></li>
-      {{- end }}
-    </ul>
+    {{- /* An index: each year once in the left margin, months on the rows. */ -}}
+    {{- with first 12 $listed }}
+    {{- range .GroupByDate "2006" }}
+    <div class="year-group">
+      <p class="year">{{ .Key }}</p>
+      <ul class="note-list">
+        {{- range .Pages }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="card-date">{{ .Date.Format "January" }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
     {{- end }}
     <p class="section-more"><a href="/posts/">All posts</a></p>
   </section>
@@ -33,19 +39,16 @@
   {{- end }}
 
   <div class="home-outro">
+    <p class="home-label">Contact</p>
     {{- $mail := "" }}{{ range site.Params.social }}{{ if eq .name "Email" }}{{ $mail = .url }}{{ end }}{{ end }}
     <p>The best way to reach me is by <a href="{{ $mail }}">email</a>.</p>
+    {{- /* Elsewhere, as text links. Email is the line above. */ -}}
     {{ with site.Params.social }}
-    <div class="social-icons">
-      {{- /* Email is the line above, so it gets no icon. */ -}}
-      {{- range where . "name" "ne" "Email" }}
-      <a href="{{ trim .url " " | safeURL }}" target="_blank"
-         rel="noopener noreferrer me"
-         title="{{ (.title | default .name) | title }}">
-        {{ partial "svg.html" . }}
-      </a>
+    <p class="elsewhere">
+      {{- range $i, $s := where . "name" "ne" "Email" }}{{ if $i }} <span aria-hidden="true">·</span> {{ end -}}
+      <a href="{{ trim $s.url " " | safeURL }}" target="_blank" rel="noopener noreferrer me">{{ $s.label | default $s.name }}</a>
       {{- end }}
-    </div>
+    </p>
     {{ end }}
   </div>
 </div>

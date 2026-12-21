@@ -1,58 +1,94 @@
 /* Site overrides on top of the typo theme. Loaded after main.css and before
    colors/default.css, so colour tokens are set on body (more specific than
-   the theme's :root) and everything else just wins by order. */
+   the theme's :root) and everything else just wins by order.
 
-/* ---------- Palette: warm paper, teal links ---------- */
+   Look: editorial print. One serif (Newsreader, with its optical sizes) at
+   generous sizes, newsprint and ink, hairline rules, small-caps labels in a
+   left margin, and a single vermilion used sparingly. */
+
+/* ---------- Palette: newsprint, ink, one vermilion ---------- */
 
 body {
-  --background: #faf7f1;
-  --content-primary: #26231f;
-  --content-secondary: #6f6861;
-  --code-background: #f1ece3;
-  --code-border: #e2dacc;
-  --rule: #e2dacc;
-  --accent: #1f6f67;
-  --accent-soft: rgba(31, 111, 103, 0.08);
+  --background: #f6f4ee;
+  --content-primary: #161514;
+  --content-secondary: #6c6963;
+  --code-background: #eceae3;
+  --code-border: #dcd8cf;
+  --rule: #d6d2c8;
+  --rule-strong: #161514;
+  --accent: #c43d1c;
+  --accent-soft: rgba(196, 61, 28, 0.07);
 }
 
 body.dark {
-  --background: #171513;
-  --content-primary: #e4ddd3;
-  --content-secondary: #978f84;
-  --code-background: #211e1a;
-  --code-border: #332e28;
-  --rule: #332e28;
-  --accent: #7fc3b9;
-  --accent-soft: rgba(127, 195, 185, 0.1);
+  --background: #171411;
+  --content-primary: #ece5d9;
+  --content-secondary: #958b7e;
+  --code-background: #201c18;
+  --code-border: #322c26;
+  --rule: #332d27;
+  --rule-strong: #ece5d9;
+  --accent: #f0764f;
+  --accent-soft: rgba(240, 118, 79, 0.09);
 }
 
-/* ---------- Frame and type scale ---------- */
+/* ---------- Type ---------- */
 
 :root {
-  --main-width: 780px;
-  --prose-width: 100%;
-  --p-line-height: 1.6em;
-  --h1-font-size: 2.4em;
-  --h2-font-size: 1.5em;
-  --hx-font-size: 1.2em;
+  --code-border-radius: 3px;
+  --copy-code-button-border-radius: 3px;
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --main-width: 1120px;
+  --main-padding: 2rem;
+  --prose-width: 38rem;
+  /* The left margin that holds section labels; prose starts after it. */
+  --gutter: 13rem;
+  --p-line-height: 1.55em;
+  --h1-font-size: 2.6em;
+  --h2-font-size: 1.6em;
+  --hx-font-size: 1.25em;
   --h1-margin-top: 1.5rem;
-  --h2-margin-top: 2.5rem;
+  --h2-margin-top: 3rem;
   --h2-margin-bottom: 1rem;
 }
 
 html {
-  font-size: clamp(16px, 0.45vw + 13px, 18px);
+  font-size: clamp(17px, 0.5vw + 14px, 20px);
+}
+
+body {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
 }
 
+h3, h4 {
+  font-weight: 600;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Links are ink with a vermilion hairline; the vermilion carries the colour. */
 a {
-  color: var(--accent);
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 h1 a, h2 a, .card-title a, .note-list a, .header-title a, .header-menu a {
@@ -66,13 +102,37 @@ h2 a:hover, .card-title a:hover, .note-list a:hover {
 
 a.quiet {
   color: var(--content-secondary);
+  text-decoration-color: var(--rule);
+}
+
+/* Small caps for every label, set in the text face rather than a mono. */
+.smallcaps,
+.header-menu,
+.card-meta,
+.kind,
+.card-date,
+.single-kind,
+.single-date,
+.backlinks-label,
+.audience-label,
+.home-section h2,
+.home-label,
+footer {
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.08em;
 }
 
 /* Left-aligned, ragged right. */
-article p,
-.home-intro p {
+article p {
   text-align: left;
   hyphens: auto;
+}
+
+/* No hyphens on the homepage: a break inside the small-caps first line reads badly. */
+.home-intro p {
+  text-align: left;
+  hyphens: manual;
 }
 
 /* Prose stays at a reading width; the frame can be wider than the text. */
@@ -86,37 +146,54 @@ article p,
   max-width: var(--prose-width);
 }
 
-/* ---------- Header: wordmark and nav on one row ---------- */
+/* On wide screens every page's text starts after the left margin, so a post
+   lines up with the homepage's columns. */
+@media (min-width: 960px) {
+  .main > div:not(.home) > article,
+  .main > div:not(.home) > .backlinks,
+  .main > div:not(.home) > .series-nav,
+  .main > div:not(.home) > .follow-line,
+  .main > .list-container,
+  .main > .lost {
+    margin-left: var(--gutter);
+  }
+}
+
+/* ---------- Masthead: name left, menu right, a heavy rule under both ---------- */
 
 .header {
-  padding-top: var(--header-top-gap);
-  padding-bottom: 1.25rem;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 2.25rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 4.5rem;
+  border-bottom: 2px solid var(--rule-strong);
 }
 
 .header p.header-title {
   font-family: var(--font-body);
-  font-size: 1.7em;
-  font-weight: bold;
-  letter-spacing: -0.015em;
+  font-size: 1.05em;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
   line-height: 1.2;
-  margin: 0 0 0.5rem;
+  margin: 0;
 }
 
 .header-menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1.1rem;
+  gap: 0.2rem 1.5rem;
   padding: 0;
-  font-size: 0.95em;
+  margin: 0;
+  font-size: 1em;
   color: var(--content-secondary);
 }
 
-.header-menu a:hover {
-  color: var(--accent);
-}
-
+.header-menu a:hover,
 .header-menu a.current {
   color: var(--accent);
 }
@@ -124,8 +201,12 @@ article p,
 /* ---------- Footer ---------- */
 
 footer {
+  justify-content: flex-start;
+  max-height: none;
   color: var(--content-secondary);
-  padding: 1rem 0 1.5rem;
+  padding: 1rem 0 2rem;
+  margin-top: 5rem;
+  border-top: 1px solid var(--rule);
 }
 
 footer p {
@@ -134,44 +215,130 @@ footer p {
 
 footer a {
   font-family: var(--font-body);
+  margin: 0;
   color: var(--content-secondary);
+  text-decoration: none;
 }
 
-/* ---------- Homepage ---------- */
+/* ---------- Homepage: a lede across the page, then labelled columns ---------- */
 
+.home-intro,
+.home-section,
+.home-outro {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: 0;
+  max-width: none;
+}
+
+/* Running text keeps a reading width; lists and rules run to the frame. */
+.home-intro > p,
+.section-blurb,
+.project-list,
+.home-outro > p {
+  max-width: var(--prose-width);
+}
+
+.home-intro > *,
+.home-section > *,
+.home-outro > * {
+  grid-column: 2;
+}
+
+/* The first sentence of the intro is the headline: big, light, full width. */
 .home-intro p:first-child {
-  font-size: 1.7em;
-  line-height: 1.25;
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.015em;
+  grid-column: 1 / -1;
+  max-width: 17em;
+  font-size: 3.4em;
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  margin: 0 0 3.5rem;
   hyphens: none;
+  text-wrap: balance;
 }
 
-.home-section {
-  margin-top: 3.5rem;
+.home-intro p:nth-child(2) {
+  margin-top: 0;
 }
 
-.home-section h2 {
-  margin-bottom: 0.25rem;
+.home-section,
+.home-outro {
+  margin-top: 4.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Section labels sit in the left margin, level with the first line. */
+.home-section h2,
+.home-label {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin: 0.1rem 0 0;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--content-primary);
 }
 
 .section-blurb {
   color: var(--content-secondary);
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  max-width: var(--prose-width);
+  font-style: italic;
+  margin: 0 0 1.25rem;
 }
 
 .section-more {
-  font-size: 0.9em;
-  margin-top: 1.25rem;
+  margin: 1.25rem 0 0;
 }
 
-.home-outro {
-  margin-top: 4rem;
-  padding-top: 1.5rem;
+.home-outro p {
+  margin: 0;
+}
+
+.home-outro .elsewhere {
+  margin-top: 0.6rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--content-secondary);
+}
+
+.elsewhere a {
+  color: var(--content-primary);
+  text-decoration: none;
+}
+
+.elsewhere a:hover {
+  color: var(--accent);
+}
+
+/* Posts: the year sits in the margin, level with its first row. */
+.year-group {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+}
+
+.year-group + .year-group {
+  margin-top: 2rem;
+}
+
+.year-group .year {
+  grid-column: 1;
+  margin: 0;
+  padding-top: 0.15rem;
+  color: var(--content-secondary);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.year-group .note-list {
+  grid-column: 2;
   border-top: 1px solid var(--rule);
+}
+
+.year-group .note-list li:first-child {
+  padding-top: 0.5rem;
 }
 
 /* ---------- Cards ---------- */
@@ -179,8 +346,8 @@ footer a {
 .card-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: 2.25rem;
+  margin-top: 2.5rem;
 }
 
 .card p {
@@ -193,17 +360,14 @@ footer a {
 .single-kind,
 .backlinks-label,
 .audience-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95em;
   color: var(--content-secondary);
 }
 
 .card-meta {
   display: flex;
   gap: 0.75rem;
-  margin-bottom: 0.3rem !important;
+  margin-bottom: 0.2rem !important;
 }
 
 .kind a {
@@ -212,100 +376,115 @@ footer a {
 }
 
 .card-title {
-  font-size: 1.2em;
-  font-weight: bold;
-  line-height: 1.25;
+  font-size: 1.45em;
+  font-weight: 400;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
 .card-desc {
   color: var(--content-secondary);
-  font-size: 0.95em;
   line-height: 1.5;
-  margin-top: 0.4rem !important;
+  margin-top: 0.35rem !important;
 }
 
-/* Note list and project list */
-
-/* The homepage post list opens with a hairline under the section blurb. */
-.home-section .note-list {
-  border-top: 1px solid var(--rule);
-}
+/* Note list and project list: a table of contents, title left, date right. */
 
 .note-list,
 .project-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  max-width: var(--prose-width);
 }
 
-.note-list li,
-.project-list li {
+.note-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
   margin-left: 0;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--rule);
-  line-height: 1.5;
-}
-
-.note-list li:last-child,
-.project-list li:last-child {
-  border-bottom: none;
+  line-height: 1.35;
+  font-size: 1.12em;
 }
 
 .note-list .card-date {
-  margin-left: 0.5rem;
+  margin-left: auto;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.project-list li {
+  margin-left: 0;
+  padding: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.project-list li:last-child {
+  padding-bottom: 0;
 }
 
 .project-list li > a:first-child {
-  font-weight: bold;
+  font-style: italic;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-list li > a:first-child:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
 /* ---------- Single post ---------- */
 
 .single-intro-container {
-  margin-top: 0.5rem;
-  margin-bottom: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 3rem;
 }
 
 .single-kind {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
 }
 
 .single-title {
-  font-size: 2.6em;
+  font-size: 3em;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   margin-top: 0;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  max-width: 16em;
+  text-wrap: balance;
 }
 
 .single-date {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.95em;
+  color: var(--content-secondary);
   margin: 0;
 }
 
 .audience {
-  margin: 0 0 2rem;
-  padding: 0.8rem 1.2rem;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 6px 6px 0;
+  margin: 0 0 2.5rem;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 2px solid var(--accent);
 }
 
 .audience p {
   margin: 0;
-  font-size: 0.95em;
+  font-style: italic;
   line-height: 1.5;
 }
 
 .audience-label {
   display: block;
+  font-style: normal;
   margin-bottom: 0.2rem;
 }
 
 .backlinks {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -327,33 +506,72 @@ footer a {
 
 .backlinks-desc {
   color: var(--content-secondary);
-  font-size: 0.95em;
 }
 
 /* Posts list page */
 
 .list-container h1 {
+  font-size: 3em;
+  font-weight: 300;
+  margin-top: 0;
   margin-bottom: 0.25rem;
 }
 
 .list-container > p {
   color: var(--content-secondary);
+  font-style: italic;
   margin-top: 0;
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Narrow screens: one column, labels above their sections ---------- */
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
+  :root {
+    --main-padding: 1.25rem;
+  }
+
   body {
     padding-top: env(safe-area-inset-top, 0);
   }
 
-  .single-title {
-    font-size: 2em;
+  .header {
+    padding-top: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .home-intro,
+  .home-section,
+  .home-outro {
+    display: block;
   }
 
   .home-intro p:first-child {
-    font-size: 1.25em;
+    font-size: 2.35em;
+    line-height: 1.06;
+    margin-bottom: 2rem;
+  }
+
+  .home-section h2,
+  .home-label {
+    margin-bottom: 0.75rem;
+  }
+
+  .year-group {
+    display: block;
+  }
+
+  .year-group .year {
+    margin-bottom: 0.4rem;
+  }
+
+  .home-section,
+  .home-outro {
+    margin-top: 3.25rem;
+  }
+
+  .single-title,
+  .list-container h1 {
+    font-size: 2.2em;
   }
 }
 
@@ -429,10 +647,8 @@ figcaption {
 /* Series navigation at the end of a post (layouts/partials/series-nav.html) */
 .series-nav {
   margin-top: 3rem;
-  padding: 0.75rem 1.2rem;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 6px 6px 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 2px solid var(--accent);
 }
 
 .series-nav p {
@@ -440,21 +656,25 @@ figcaption {
 }
 
 .series-nav .series-label {
-  font-family: var(--font-mono);
-  font-size: small;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--content-secondary);
 }
 
 /* Follow-along line under the previous/next links */
 .follow-line {
-  font-family: var(--font-mono);
-  font-size: small;
+  font-style: italic;
   color: var(--content-secondary);
-  text-align: center;
-  margin: 1.5rem 0 2.5rem;
+  max-width: var(--prose-width);
+  margin: 2.5rem 0 2.5rem;
 }
 
 /* 404 page */
 .lost h1 {
+  font-size: 3em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-top: 0;
   margin-bottom: 1.5rem;
 }
 
@@ -465,14 +685,21 @@ figcaption {
 /* ---------- Ask Fulla (norns-chat) ---------- */
 
 .site-chat {
-  --nc-font-size: 0.95rem;
+  --nc-font: var(--font-body);
+  --nc-font-size: 1rem;
   --nc-fg: var(--content-primary);
   --nc-muted: var(--content-secondary);
   --nc-accent: var(--accent);
   --nc-border: var(--rule);
   --nc-panel-bg: var(--background);
   --nc-agent-bg: var(--code-background);
-  --nc-user-bg: var(--accent);
+  /* Ink, not vermilion: the accent stays a hairline. */
+  --nc-user-bg: var(--content-primary);
   --nc-user-fg: var(--background);
-  --nc-radius: 12px;
+  --nc-radius: 3px;
+  --nc-bubble-radius: 3px;
+  --nc-input-radius: 3px;
+  --nc-launcher-bg: var(--content-primary);
+  --nc-launcher-fg: var(--background);
+  --nc-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.12);
 }
