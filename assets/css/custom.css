@@ -35,6 +35,8 @@ body.dark {
 /* ---------- Type ---------- */
 
 :root {
+  --code-border-radius: 3px;
+  --copy-code-button-border-radius: 3px;
   --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
   --main-width: 1120px;
   --main-padding: 2rem;
@@ -645,10 +647,8 @@ figcaption {
 /* Series navigation at the end of a post (layouts/partials/series-nav.html) */
 .series-nav {
   margin-top: 3rem;
-  padding: 0.75rem 1.2rem;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 6px 6px 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 2px solid var(--accent);
 }
 
 .series-nav p {
@@ -656,21 +656,25 @@ figcaption {
 }
 
 .series-nav .series-label {
-  font-family: var(--font-mono);
-  font-size: small;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--content-secondary);
 }
 
 /* Follow-along line under the previous/next links */
 .follow-line {
-  font-family: var(--font-mono);
-  font-size: small;
+  font-style: italic;
   color: var(--content-secondary);
-  text-align: center;
-  margin: 1.5rem 0 2.5rem;
+  max-width: var(--prose-width);
+  margin: 2.5rem 0 2.5rem;
 }
 
 /* 404 page */
 .lost h1 {
+  font-size: 3em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-top: 0;
   margin-bottom: 1.5rem;
 }
 
