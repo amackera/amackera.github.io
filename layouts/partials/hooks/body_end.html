@@ -3,6 +3,7 @@
 {{- with site.Params.chat }}{{ if .gateway }}
 <norns-chat class="site-chat" launcher gateway="{{ .gateway }}" site="{{ .site }}" name="Fulla"
   {{- with .turnstile }} turnstile-sitekey="{{ . }}"{{ end }}
+  {{- with .launcherLabel }} launcher-label="{{ . }}"{{ end }}
   greeting="{{ .greeting }}" placeholder="{{ .placeholder }}"></norns-chat>
 <script type="module" src="{{ .gateway }}/norns-chat.js"></script>
 {{- end }}{{ end }}

@@ -36,6 +36,8 @@ site = "anson"
 turnstile = "0x4AAAAAAGmxocVuY9SxxyCa"
 greeting = "Hi, I'm Fulla. I can tell you about Anson's work, pass him a note, or find a time for you two to talk."
 placeholder = "Ask me something"
+# Text on the corner tab that opens the chat.
+launcherLabel = "Chat with Anson's agent"
 
 # Plausible Analytics
 [params.plausible]
@@ -46,14 +48,17 @@ placeholder = "Ask me something"
 # Social icons
 [[params.social]]
 name = "linkedin"
+label = "LinkedIn"
 url = "https://www.linkedin.com/in/amackera"
 
 [[params.social]]
 name = "github"
+label = "GitHub"
 url = "https://github.com/amackera"
 
 [[params.social]]
 name = "HN"
+label = "Hacker News"
 url = "https://news.ycombinator.com/user?id=amackera"
 
 [[params.social]]
