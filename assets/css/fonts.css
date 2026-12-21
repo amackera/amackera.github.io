@@ -1,9 +1,10 @@
 /* Overrides themes/typo/assets/css/fonts.css. Newsreader (Production Type,
    OFL) as one variable file per style, with weight and optical-size axes, so
-   the big headline and the body text each get their own cut. font-display is
-   `optional`: if a font isn't ready within the browser's short block period
-   the page keeps the fallback and never reflows. The upright file is preloaded
-   in layouts/partials/hooks/head_start.html. */
+   the big headline and the body text each get their own cut. Newsreader uses
+   font-display `swap`, not `optional`: with `optional` a first visit often kept
+   Georgia, and the big headline in Georgia doesn't look like the site. The
+   upright file is preloaded in layouts/partials/hooks/head_start.html, so the
+   swap is usually before first paint. */
 
 @font-face {
     font-family: 'Newsreader';
@@ -11,7 +12,7 @@
          url('/fonts/Newsreader/Newsreader.woff2') format('woff2');
     font-weight: 200 800;
     font-style: normal;
-    font-display: optional;
+    font-display: swap;
 }
 
 @font-face {
@@ -20,7 +21,7 @@
          url('/fonts/Newsreader/Newsreader-Italic.woff2') format('woff2');
     font-weight: 200 800;
     font-style: italic;
-    font-display: optional;
+    font-display: swap;
 }
 
 @font-face {
