@@ -175,7 +175,7 @@ article p {
 
 .header p.header-title {
   font-family: var(--font-body);
-  font-size: 1.05em;
+  font-size: 1.5em;
   font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.14em;
@@ -249,7 +249,7 @@ footer a {
 .home-intro p:first-child {
   grid-column: 1 / -1;
   max-width: 17em;
-  font-size: 3.4em;
+  font-size: 3.1em;
   font-weight: 300;
   line-height: 1.04;
   letter-spacing: -0.022em;
@@ -546,7 +546,7 @@ footer a {
   }
 
   .home-intro p:first-child {
-    font-size: 2.35em;
+    font-size: 2.15em;
     line-height: 1.06;
     margin-bottom: 2rem;
   }
