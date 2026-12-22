@@ -9,11 +9,21 @@ showUpdated = true
 **Work.** I'm at [CoPlane](https://coplane.com), building AI agents
 for the enterprise back office. Most of my attention goes there.
 
-**Norns.** v0.4 shipped in August with the fix for
-[sub-agent crash recovery](/posts/is-this-still-happening/). I'm
-still using it for everything I build, and
-[Hermod](https://github.com/nornscode/hermod), the pull request
-shepherd on top of it, still hasn't had a proper write-up.
+**Norns.** [v0.8](https://github.com/nornscode/norns/releases/tag/v0.8)
+shipped in December. It started as a runtime for one agent, and now
+it runs many of them side by side. They can have goals too, so an
+agent can work toward something for weeks, across many runs.
+
+**pls.** My personal assistant, built on Norns. It has a public side
+now: the chat in the corner of this page. Ask it about my work, leave
+me a note, or book a time to talk.
+
+**lazersword.** [My terminal setup](https://github.com/amackera/lazersword)
+for running coding agents on machines I own. I'm wondering if it
+should have a mode for writing too, where I write and the agent
+reviews.
+
+**This site.** I just redesigned it to look more like print.
 
 **Missive.** A few friends are testing it. Mail goes out once a day,
 like the post, and I haven't found a reason to change that.
