@@ -12,8 +12,8 @@ Last week, I [introduced Norns](/posts/introducing-norns/). Here's a
 30-second demo of it actually working. In the video, despite killing
 the worker twice, the agent keeps trucking and ends up completing the job.
 
-<video controls width="100%">
-  <source src="/videos/norns-demo-small.mov" type="video/quicktime">
+<video controls playsinline preload="metadata" width="1594" height="1098" style="width: 100%; height: auto" poster="/videos/norns-demo-poster.jpg">
+  <source src="/videos/norns-demo.mp4" type="video/mp4">
 </video>
 
 ## The Agent
